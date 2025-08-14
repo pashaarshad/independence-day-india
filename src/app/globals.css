@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
+/* Custom CSS Variables for Indian Flag Colors */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --saffron: #FF9933;
+  --white: #FFFFFF;
+  --green: #138808;
+  --navy: #000080;
+  --gold: #FFD700;
 }
 
 @theme inline {
@@ -23,4 +29,145 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, var(--saffron), var(--white), var(--green));
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--navy), var(--gold));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--gold), var(--navy));
+}
+
+/* Custom animations */
+@keyframes flag-wave {
+  0%, 100% { transform: rotateY(0deg) rotateX(0deg); }
+  25% { transform: rotateY(5deg) rotateX(2deg); }
+  50% { transform: rotateY(0deg) rotateX(0deg); }
+  75% { transform: rotateY(-5deg) rotateX(-2deg); }
+}
+
+@keyframes chakra-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes patriotic-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(255, 153, 51, 0.3);
+  }
+  33% { 
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  }
+  66% { 
+    box-shadow: 0 0 20px rgba(19, 136, 8, 0.3);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Utility classes */
+.flag-wave {
+  animation: flag-wave 4s ease-in-out infinite;
+}
+
+.chakra-spin {
+  animation: chakra-spin 20s linear infinite;
+}
+
+.patriotic-glow {
+  animation: patriotic-glow 3s ease-in-out infinite;
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Glass effect */
+.glass {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tricolor gradient text */
+.tricolor-text {
+  background: linear-gradient(90deg, var(--saffron), var(--white), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Perspective utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Custom selection */
+::selection {
+  background: linear-gradient(90deg, var(--saffron), var(--green));
+  color: white;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles */
+button:focus,
+a:focus {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* Loading shimmer effect */
+.loading-shimmer {
+  background: linear-gradient(90deg, 
+    rgba(255, 153, 51, 0.1) 0%, 
+    rgba(255, 255, 255, 0.3) 50%, 
+    rgba(19, 136, 8, 0.1) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
